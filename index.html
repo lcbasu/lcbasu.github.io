@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lokesh Basu</title>
+<meta name="description" content="Lokesh Basu has been writing software since a school computer lab around 2000. Today he builds products where language models do real work, inside guardrails.">
+<meta property="og:title" content="Lokesh Basu">
+<meta property="og:description" content="Writing software since around 2000, from BASIC in a school lab to LLM systems in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&family=VT323&display=swap">
+<style>
+/* Two materials, same as pagerless.dev.
+   PAPER: warm sheet, ink, hairline rules, mono labels, spec tables. Reads like a manual.
+   DEVICE: charcoal bezel, green LCD in VT323, one orange key per view. The device shows the code.
+   One light look on purpose; every color is set explicitly so it reads on any host. */
+:root {
+  --paper: #f2eee3;
+  --paper2: #ebe6d8;
+  --ink: #1e2022;
+  --ink2: #4a4e50;
+  --ink3: #5f625d;
+  --rule: rgba(30, 32, 34, .14);
+  --rule2: rgba(30, 32, 34, .28);
+  --bezel: #1f2224;
+  --bezel2: #2d3134;
+  --lcd: #b5c994;
+  --lcd-ink: #1d2812;
+  --hot: #ff5a1f;
+  --hot-edge: #d9440f;
+  --night: #e9e5d6;
+  --night2: #b9b5a8;
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --lcd-font: "VT323", "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: underline 1px var(--rule2); text-underline-offset: 3px; }
+a:hover { text-decoration-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--hot-edge); outline-offset: 3px; border-radius: 2px; }
+p { margin: 0 0 16px; }
+p:last-child { margin-bottom: 0; }
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(24px, env(safe-area-inset-left, 0px));
+  padding-right: max(24px, env(safe-area-inset-right, 0px));
+}
+.label, .eyebrow, .yrs, .stack, th, .fact dt, .num span, .foot small {
+  font: 400 12.5px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink2);
+}
+
+/* Header */
+.top { border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; align-items: center; gap: 24px; min-height: 64px; }
+.mark { font: 31px/1 var(--lcd-font); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+.mark i { display: inline-block; width: 26px; height: 20px; border-radius: 5px; background: var(--bezel); position: relative; }
+.mark i::after { content: ""; position: absolute; inset: 4px 4px 7px; border-radius: 2px; background: var(--lcd); }
+.nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--ink2); padding: 12px 0; }
+.nav a:hover { color: var(--ink); }
+@media (max-width: 640px) { .nav .opt { display: none; } }
+
+/* Hero */
+.hero { padding-block: 72px 64px; border-bottom: 1px solid var(--rule); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 20px; }
+.eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 0 3px rgba(255, 90, 31, .18); flex: none; }
+h1 { font-weight: 600; font-size: clamp(38px, 5.4vw, 62px); line-height: 1.03; letter-spacing: -.035em; margin: 0 0 24px; max-width: 15ch; text-wrap: balance; }
+.lede { font-size: 20px; line-height: 1.5; color: var(--ink2); max-width: 33em; margin: 0; text-wrap: pretty; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 6px;
+  font: 600 16px/1 var(--sans); text-decoration: none; white-space: nowrap;
+  background: var(--hot); border: 1px solid var(--hot-edge); color: var(--ink); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .14);
+}
+.btn:hover { background: #ff6b35; }
+.arrow { font-weight: 600; text-decoration: none; white-space: nowrap; }
+.arrow::after { content: " →"; }
+.arrow:hover { text-decoration: underline; }
+.mail { font: 400 14px/1.4 var(--mono); color: var(--ink3); user-select: all; }
+
+/* The device: a small terminal with a green LCD */
+.stage { display: grid; place-items: center; position: relative; padding: 20px 0 28px; }
+.stage::after { content: ""; position: absolute; bottom: 6px; width: 62%; height: 18px; border-radius: 50%; background: radial-gradient(closest-side, rgba(30, 32, 34, .22), transparent); }
+.term {
+  position: relative; z-index: 1; width: 380px; max-width: 100%;
+  border-radius: 22px 22px 26px 26px; padding: 12px 16px 18px;
+  background: linear-gradient(165deg, var(--bezel2), #17191b 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 -3px 0 rgba(0, 0, 0, .4), 0 24px 40px -22px rgba(0, 0, 0, .55);
+}
+.engraved { text-align: center; font: 21px/24px var(--lcd-font); letter-spacing: .04em; color: #34393d; text-shadow: 0 1px 0 rgba(255, 255, 255, .16), 0 -1px 0 rgba(0, 0, 0, .9); margin-bottom: 8px; }
+.lcd {
+  background: linear-gradient(180deg, #bccf9b, #a5bb87); border-radius: 7px;
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, .38), 0 1px 0 rgba(255, 255, 255, .06);
+  font: 25px/1.18 var(--lcd-font); color: var(--lcd-ink); padding: 14px 16px; margin: 0;
+  white-space: pre; overflow: hidden;
+}
+.lcd .dim { opacity: .55; }
+.cursor { display: inline-block; width: .5em; height: .9em; background: var(--lcd-ink); vertical-align: -.08em; }
+.keys { display: flex; justify-content: center; gap: 12px; margin-top: 15px; }
+.keys span { width: 38px; height: 14px; border-radius: 7px; background: #3b4045; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .06); }
+.keys .led { background: radial-gradient(ellipse at 50% 35%, #a8e39a, #6fc35e 70%); box-shadow: 0 0 12px 2px rgba(111, 195, 94, .45), inset 0 -2px 0 rgba(0, 0, 0, .22); }
+@media (prefers-reduced-motion: no-preference) {
+  .cursor { animation: blink 1.1s steps(1) infinite; }
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Facts strip */
+.facts { border-bottom: 1px solid var(--rule); }
+.facts dl { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact { padding: 22px 20px 24px 0; }
+.fact + .fact { border-left: 1px solid var(--rule); padding-left: 20px; }
+.fact dt { margin-bottom: 6px; }
+.fact dd { margin: 0; font-weight: 600; font-size: 16.5px; line-height: 1.35; }
+
+/* Sections: numbered, like a manual */
+section { padding-block: 72px; border-bottom: 1px solid var(--rule); }
+.head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; align-items: baseline; margin-bottom: 40px; }
+h2 { font-weight: 600; font-size: clamp(27px, 3.4vw, 36px); line-height: 1.12; letter-spacing: -.025em; margin: 0; text-wrap: balance; max-width: 22ch; }
+.head p { grid-column: 2; color: var(--ink2); max-width: 36em; margin: 14px 0 0; }
+
+/* Story: one row per era */
+.era { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding-block: 26px; border-top: 1px solid var(--rule); }
+.era:last-child { border-bottom: 1px solid var(--rule); }
+.yrs { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.stack { display: block; margin-top: 4px; color: var(--ink3); text-transform: none; letter-spacing: .02em; }
+h3 { font-weight: 600; font-size: 20px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 8px; }
+.era p { color: var(--ink2); max-width: 40em; }
+.where { font-size: 14.5px; color: var(--ink3); margin-top: 10px; }
+.era.now h3::after { content: " now"; font: 400 12px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--hot-edge); vertical-align: 3px; margin-left: 6px; }
+
+/* What I build: a spec table */
+.tbl { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 640px; }
+th { text-align: left; padding: 0 16px 12px 0; border-bottom: 1px solid var(--rule2); }
+td { padding: 18px 16px 18px 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-size: 15.5px; color: var(--ink2); }
+td:first-child { color: var(--ink); width: 22%; }
+td:first-child b { display: block; font-size: 17px; }
+td:first-child a { font: 400 13px/1.6 var(--mono); color: var(--ink3); text-decoration: none; }
+td:first-child a:hover { color: var(--ink); text-decoration: underline; }
+td.tag { color: var(--ink); font-weight: 600; width: 30%; }
+
+/* The experiment: a dark band with LCD readouts */
+.night { background: var(--bezel); color: var(--night); border-bottom: 0; }
+.night .label { color: var(--night2); }
+.night h2 { color: #f4f1e8; }
+.night .head p { color: var(--night2); }
+.nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 36px; }
+.num { background: var(--bezel2); border-radius: 12px; padding: 10px 10px 14px; }
+.num b { display: block; background: linear-gradient(180deg, #bccf9b, #a5bb87); border-radius: 6px; box-shadow: inset 0 2px 6px rgba(0, 0, 0, .38); color: var(--lcd-ink); font: 46px/1 var(--lcd-font); padding: 12px 14px 8px; font-weight: 400; }
+.num span { display: block; margin: 12px 4px 0; color: var(--night2); text-transform: none; letter-spacing: .01em; font-size: 13px; }
+.night .prose { max-width: 42em; color: var(--night); }
+.night .prose a { text-decoration-color: rgba(233, 229, 214, .4); }
+.night .prose a:hover { text-decoration-color: var(--night); }
+
+/* What I trust: numbered steps */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule2); }
+.step { padding: 24px 20px 4px 0; }
+.step + .step { border-left: 1px solid var(--rule); padding-left: 20px; }
+.step .n { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--ink); border-radius: 3px; font: 500 13px/1 var(--mono); margin-bottom: 14px; }
+.step h3 { font-size: 17.5px; }
+.step p { font-size: 15px; color: var(--ink2); }
+
+/* Home */
+.home { margin-left: 224px; max-width: 36em; font-size: 19px; line-height: 1.55; }
+.album { margin: 40px 0 0 224px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+.album .beach img { object-position: 72% 50%; }
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; border: 1px solid var(--rule); background: var(--paper2); }
+figcaption { margin-top: 10px; font: 400 12px/1.45 var(--mono); letter-spacing: .04em; color: var(--ink3); }
+.hello { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 28px; align-items: center; }
+.hello img { width: 148px; height: 148px; border-radius: 10px; border: 1px solid var(--rule2); object-fit: cover; display: block; }
+@media (max-width: 880px) { .home, .album { margin-left: 0; } .album { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .album { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hello { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; }
+  .hello img { width: 96px; height: 96px; }
+}
+
+/* Footer */
+.foot { padding-block: 64px 72px; }
+.foot .wrap { display: grid; gap: 22px; }
+.foot h2 { max-width: 20ch; }
+.foot small { color: var(--ink3); }
+
+@media (max-width: 880px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
+  .facts dl, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fact:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fact:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .step:nth-child(3) { border-left: 0; padding-left: 0; }
+  .head, .era { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .head p { grid-column: 1; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16.5px; }
+  .hero { padding-block: 48px 40px; }
+  section { padding-block: 52px; }
+  .facts dl, .steps, .nums { grid-template-columns: minmax(0, 1fr); }
+  .fact + .fact, .step + .step { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
+  .lcd { font-size: 22px; }
+  .num b { font-size: 40px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Lokesh Basu, home"><i aria-hidden="true"></i>lcbasu</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#story">Story</a>
+      <a href="#work">Work</a>
+      <a class="opt" href="#experiment">Experiment</a>
+      <a href="https://github.com/lcbasu">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Writing software since about 2000</p>
+      <h1>Lokesh Basu. I build things, lately with models.</h1>
+      <p class="lede">It started with BASIC in a school computer lab. Twenty-five years, a few languages and two companies later, I build products where language models do real work, inside rules they cannot break.</p>
+      <div class="row">
+        <a class="btn" href="https://github.com/lcbasu">See my code</a>
+        <a class="arrow" href="#story">Read the story</a>
+      </div>
+      <div class="row"><span class="mail">lokesh.basu@gmail.com</span></div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="term">
+        <div class="engraved">lcbasu</div>
+<pre class="lcd"><span class="dim">&gt;</span> 10 PRINT "HELLO"
+<span class="dim">&gt;</span> javac Hello.java
+<span class="dim">&gt;</span> g++ hello.cpp
+<span class="dim">&gt;</span> go run .
+<span class="dim">&gt;</span> claude<span class="cursor"></span></pre>
+        <div class="keys"><span></span><span class="led"></span><span></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="wrap">
+    <dl>
+      <div class="fact"><dt>Writing code</dt><dd>Since about 2000</dd></div>
+      <div class="fact"><dt>Largest team led</dt><dd>16 engineers, Amazon</dd></div>
+      <div class="fact"><dt>Money through my systems</dt><dd>About $1M a day, Hike</dd></div>
+      <div class="fact"><dt>Users on my data system</dt><dd>300 million, Hotstar</dd></div>
+    </dl>
+  </div>
+</div>
+
+<section id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">01 · Story</span>
+      <h2 id="story-h">How I got here</h2>
+    </div>
+
+    <div class="era">
+      <div><span class="yrs">2000 – 2010</span><span class="stack">BASIC, Java, C++</span></div>
+      <div>
+        <h3>A school lab and a blinking cursor</h3>
+        <p>I started in school with BASIC, then Java, then C++, and kept moving from one language to the next. What hooked me was simple: type something, and the machine does it.</p>
+      </div>
+    </div>
+
+    <div class="era">
+      <div><span class="yrs">2010 – 2014</span><span class="stack">IIT Roorkee</span></div>
+      <div>
+        <h3>Computer Science, and building for its own sake</h3>
+        <p>I set up the department's Hadoop cluster for big-data research, built a location-based health search engine with apps for web, iOS and Android, and came second at a Microsoft hackathon with a game made in 24 hours.</p>
+      </div>
+    </div>
+
+    <div class="era">
+      <div><span class="yrs">2014 – 2018</span><span class="stack">Samsung · Zerive · SmartVizX</span></div>
+      <div>
+        <h3>VR, and my first company</h3>
+        <p>At Samsung R&amp;D I worked on the Android rendering framework behind Gear VR. I co-founded a healthcare search startup, wrote its backend and iOS app, and grew the team to 17. At SmartVizX I was a founding engineer on Trezi, India's first multi-user VR design collaboration software.</p>
+      </div>
+    </div>
+
+    <div class="era">
+      <div><span class="yrs">2018 – 2022</span><span class="stack">Rippling · Hotstar · Udaan</span></div>
+      <div>
+        <h3>Data and ads at very large scale</h3>
+        <p>Insurance data validation at Rippling, between Bangalore and San Francisco. A founding engineer on the ads data system at Disney+ Hotstar, serving 300 million users across digital and TV. Display ads at Udaan, India's largest B2B e-commerce platform.</p>
+      </div>
+    </div>
+
+    <div class="era">
+      <div><span class="yrs">2022 – 2026</span><span class="stack">Hike · Amazon</span></div>
+      <div>
+        <h3>Leading teams where mistakes cost money</h3>
+        <p>At Hike I led payments, wallet and product risk: about a million dollars a day, scaled from 60 to 2,500 transactions a second, with fraud detection for collusion and withdrawal abuse. At Amazon I led 16 engineers on the platform behind Amazon Now, 10-minute delivery in six countries and regions.</p>
+        <p class="where">What both taught me: the hard part of an automated decision is knowing when it is wrong.</p>
+      </div>
+    </div>
+
+    <div class="era now">
+      <div><span class="yrs">2026 –</span><span class="stack">Go, TypeScript, Rust, Claude</span></div>
+      <div>
+        <h3>Building with language models</h3>
+        <p>Language models are the most capable tool I have used, and the most humbling. They sound just as sure when they are wrong. So most of my work is plain engineering around them: rules they cannot override, checks on what they say, and a cost for every call.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">02 · Work</span>
+      <h2 id="work-h">What I am building</h2>
+    </div>
+    <div class="tbl">
+      <table>
+        <thead><tr><th scope="col">Project</th><th scope="col">What it is</th><th scope="col">How the model is kept honest</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>Proofsource</b><a href="https://proofsource.co">proofsource.co</a></td>
+            <td class="tag">Measures how AI answer engines talk about brands.</td>
+            <td>Asks ten engines the same buyer questions, reports each rate with a 95% interval, and says "not enough data" instead of guessing.</td>
+          </tr>
+          <tr>
+            <td><b>Pagerless</b><a href="https://pagerless.dev">pagerless.dev</a></td>
+            <td class="tag">AI on-call: agents fix, a human is paged only when needed.</td>
+            <td>Critical signals always wake a person, and the model cannot overrule them. Fixes can wait for a person's approval on their phone.</td>
+          </tr>
+          <tr>
+            <td><b>Rivane</b><a href="https://rivane.ai">rivane.ai</a></td>
+            <td class="tag">An accounting OS on top of ERPs. I am a co-founder.</td>
+            <td>Code computes the figures. The model only reads and explains them, and every answer passes a fact check first.</td>
+          </tr>
+          <tr>
+            <td><b>Driffle</b><a href="https://driffle.ai">driffle.ai</a></td>
+            <td class="tag">AI meeting notes.</td>
+            <td>Shared summaries are built only from shared inputs, so private context never leaks to others.</td>
+          </tr>
+          <tr>
+            <td><b>g4a</b><a href="https://github.com/lcbasu/git4aiagents">git4aiagents</a></td>
+            <td class="tag">Git for an AI agent's reasoning.</td>
+            <td>Records what the agent read, tried and rejected, so anyone can see later why code changed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="experiment" class="night" aria-labelledby="exp-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">03 · Experiment</span>
+      <h2 id="exp-h">Can a small model on one Mac keep up with a frontier model?</h2>
+    </div>
+    <div class="nums">
+      <div class="num"><b>90.5%</b><span>Small model on Banking77, against 79.7% for Claude Sonnet 5 (p = 0.0003)</span></div>
+      <div class="num"><b>30-51x</b><span>Lower cost per case, with the other two tasks tied</span></div>
+      <div class="num"><b>$7.83</b><span>Total API spend for the whole study</span></div>
+    </div>
+    <div class="prose">
+      <p>I fine-tuned small Qwen2.5 models on my laptop and tested them against Claude Sonnet 5 on three real classification tasks. I fixed the test sets and the rules for picking a winner before seeing any result, so the test could go against me. The small models are not smarter. On narrow, repetitive work with a checkable answer, they do not need to be.</p>
+      <p>The code, the logs and every cached API call are <a href="https://github.com/lcbasu/small-models-vs-frontier">on GitHub</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="trust" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">04 · Habits</span>
+      <h2 id="trust-h">Things I have learned to trust</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><h3>Measure before you claim</h3><p>Fix the test before the result, report the ties, keep the receipts.</p></div>
+      <div class="step"><span class="n">2</span><h3>Rules the model cannot break</h3><p>Let the model reason. Let plain code hold the limits.</p></div>
+      <div class="step"><span class="n">3</span><h3>Every call has a price</h3><p>Knowing the cost of each call is what lets a product last.</p></div>
+      <div class="step"><span class="n">4</span><h3>Write the decision down</h3><p>The next person, or the next agent, deserves to know why.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="home" aria-labelledby="home-h">
+  <div class="wrap">
+    <div class="head">
+      <span class="label">05 · Off the keyboard</span>
+      <h2 id="home-h">Home</h2>
+    </div>
+    <div class="home">
+      <p>Home is Riya, my wife, whom I have known since our school days; our son Gaurik; our daughter Vaani; and Oreo, a St Bernard who outweighs both kids put together. They are my longest-running project, and the only one without a roadmap.</p>
+      <p>Weekends are long dog walks, beach days and the odd car museum. They also make sure the laptop closes at a decent hour. Most days.</p>
+    </div>
+    <div class="album">
+      <figure><img src="img/walk.jpg" width="768" height="1024" alt="Gaurik walking Oreo, our St Bernard, seen from behind" loading="lazy"><figcaption>Fig. 1 · Gaurik walking Oreo, or the other way round</figcaption></figure>
+      <figure><img src="img/friends.jpg" width="900" height="1125" alt="Oreo, our St Bernard, greeting another dog on the morning walk" loading="lazy"><figcaption>Fig. 2 · Oreo, making friends on the morning walk</figcaption></figure>
+      <figure><img src="img/drawing.jpg" width="544" height="680" alt="Gaurik's colouring of a Channapatna wooden horse toy, partly coloured in green and red" loading="lazy"><figcaption>Fig. 3 · Gaurik's Channapatna horse, colouring still in beta</figcaption></figure>
+      <figure class="beach"><img src="img/beach.jpg" width="1000" height="667" alt="Gaurik doing a forward roll in the sand at the beach" loading="lazy"><figcaption>Fig. 4 · Gaurik at the beach, gravity optional</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span class="label">06 · Say hello</span>
+    <div class="hello">
+      <img src="img/lokesh.jpg" width="720" height="720" alt="Lokesh Basu, smiling, in a dark sweater">
+      <h2>Always glad to talk with people building with AI.</h2>
+    </div>
+    <div class="row" style="margin-top:0">
+      <span class="mail">lokesh.basu@gmail.com</span>
+      <a class="arrow" href="https://www.linkedin.com/in/lcbasu/">LinkedIn</a>
+      <a class="arrow" href="https://x.com/lcbasu">X</a>
+      <a class="arrow" href="https://github.com/lcbasu">GitHub</a>
+    </div>
+    <small>Bengaluru, India · one HTML file on GitHub Pages</small>
+  </div>
+</footer>
+
+</body>
+</html>
