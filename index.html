@@ -65,38 +65,52 @@ footer { color: var(--soft); font-size: .85em; }
 <img class="me" src="img/lokesh.jpg" width="720" height="720" alt="Lokesh Basu">
 <h1>Lokesh Basu</h1>
 
-<p>Hi, I'm Lokesh. I live in Bengaluru with my wife Riya, our kids Gaurik and Vaani, and Oreo, a St Bernard. I've been writing code since school, and these days I build products that use language models.</p>
+<p>Hi, I'm Lokesh. I live in Bengaluru with my wife Riya, our kids Gaurik and Vaani, and Oreo, a St Bernard. I have been writing code since school. These days I build products that use language models, and most of the work is one question in different clothes: is this automated decision right, and would anyone notice if it wasn't? This page is what I am building now, and then where it came from.</p>
 
 <p class="links"><a href="https://github.com/lcbasu">GitHub</a> · <a href="https://www.linkedin.com/in/lcbasu/">LinkedIn</a> · <a href="https://x.com/lcbasu">X</a> · lokesh.basu@gmail.com</p>
 
-<h2>How I got here</h2>
+<h2>What I am building</h2>
 
-<p>I wrote my first programs in BASIC in a school computer lab, around 2000. Lots of <code>10 PRINT</code> and <code>GOTO</code>. Then Java, then C++, then whatever the next thing needed.</p>
+<p><a href="https://reachcrew.app">Reach Crew</a> takes a goal in one sentence and does the outreach that follows. Four agents work it: Scout finds the people, Checker ties every work address to two independent sources, Writer writes one email per person, and Courier sends it from your own Gmail or Workspace mailbox and your own LinkedIn account. Nothing sends until you approve it. Replies from both channels land in one inbox with an answer drafted, and a yes books a call on the person's own page. It is live, free to start with no card, and its email goes out through <a href="https://fastmailtracker.com">Fast Mail Tracker</a>, the tracker I built for myself, which now sits inside a product as the sending layer.</p>
 
-<p>I studied computer science at IIT Roorkee from 2010 to 2014, and spent more time building than studying. I set up the department's Hadoop cluster, made a health search app for doctors and clinics, and came second at a Microsoft hackathon with a game we built in 24 hours.</p>
+<p><a href="https://rivane.ai">Rivane</a> is an accounting OS for companies that have outgrown QuickBooks but do not want a large ERP. It runs alongside the books a company already keeps, so their team keeps reviewing and signing off while the system takes on the work, and it starts with accounting. It is Go, Postgres and LLM agents with retrieval, and the rule is that the code does the maths and the model only explains it. I co-founded it this year, and its first enterprise customer is Neo Group, an Indian unicorn.</p>
 
-<p>After college I worked on the Android rendering framework for Gear VR at Samsung, co-founded a small healthcare search startup, and was an early engineer at SmartVizX on Trezi, a multi-user VR design tool.</p>
+<p><a href="https://proofsource.co">Proofsource</a> measures what AI engines say about a brand. It asks the questions a buyer would ask, across ten answer engines, and counts mentions, citations and share of voice with a 95% interval, and it says "not enough data" when the evidence is thin. It is live on AWS with paying organisations, and I run its production myself: monitoring, alerting, incident response, and a cost ledger for every model call.</p>
 
-<p>Then came a few years of data and ads: insurance data at Rippling, the ads data system at Disney+ Hotstar (300 million users), and display ads at Udaan.</p>
+<p><a href="https://driffle.ai">Driffle</a> is meeting notes that record without a bot joining the call. A Rust core and a Go cloud, real-time transcription, and Claude on Bedrock for summaries, action items and questions. Summaries are built only from what everyone in the room can see, so private context does not leak between people. I am its technical advisor, not its founder; Mariyam leads it.</p>
 
-<p>From 2022 I led teams. At Hike it was payments, wallet and fraud, with about a million dollars a day moving through our systems. At Amazon I led 16 engineers on the platform behind Amazon Now, the 10-minute delivery service. Both jobs taught me the same thing: the hard part of any automated decision is noticing when it's wrong.</p>
-
-<p>In 2026 I left to build on my own. Most of my work now is plain engineering around language models: limits they can't override, checks on what they say, and knowing what each call costs.</p>
-
-<h2>What I'm working on</h2>
-
-<ul>
-  <li><a href="https://github.com/lcbasu/cipherproof">cipherproof</a>, built at <a href="https://rivane.ai">Rivane</a>: checks whether your website, SSH and PGP keys, and Bitcoin address are ready for post-quantum cryptography. One small open-source binary, and every claim in the README has a run behind it that you can repeat.</li>
-  <li><a href="https://proofsource.co">Proofsource</a>: measures what ChatGPT, Claude, Perplexity and other AI engines say about a brand. It shows error bars, and says "not enough data" when it doesn't know.</li>
-  <li><a href="https://pagerless.dev">Pagerless</a>: on-call for apps. Agents try the fix first, and a person gets paged only when one is really needed.</li>
-  <li><a href="https://rivane.ai">Rivane</a>: an accounting OS on top of ERPs, which I co-founded. The code does the maths; the model only explains it.</li>
-  <li><a href="https://driffle.ai">Driffle</a>: meeting notes.</li>
-  <li><a href="https://github.com/lcbasu/git4aiagents">g4a</a>: keeps an AI coding agent's reasoning in git, so you can see later why the code changed.</li>
-</ul>
+<p>Three smaller ones are open source. <a href="https://github.com/lcbasu/cipherproof">cipherproof</a> checks whether a site's keys, SSH and PGP keys and Bitcoin address are ready for post-quantum cryptography. <a href="https://pagerless.dev">Pagerless</a> is on-call where an agent tries the fix first and a person is paged only when it is really needed. <a href="https://github.com/lcbasu/git4aiagents">g4a</a> keeps a coding agent's reasoning in git, so you can see later why the code changed.</p>
 
 <p>One thing from this year I enjoyed: I fine-tuned small open models on my laptop and tested them against Claude Sonnet 5 on three classification tasks. The small models won one and tied two, at 30 to 51 times lower cost, and the whole study cost $7.83 in API calls. <a href="https://github.com/lcbasu/small-models-vs-frontier">Everything is on GitHub</a>, including the ties.</p>
 
 <p>And one from this month: I ran cipherproof over the public keys of GitHub's 1,000 most-followed developers. Their SSH keys are mostly modern, but of the 162 who publish PGP keys, none has a post-quantum one yet. <a href="https://github.com/lcbasu/cipherproof/tree/main/evidence#10-developer-key-census-githubs-1000-most-followed-developers">Method and numbers</a>; counts only, no names.</p>
+
+<h2>Things I built for myself, then kept using</h2>
+
+<ul>
+  <li><a href="https://fastmailtracker.com">Fast Mail Tracker</a>: Gmail tracking as a Chrome extension and web app. It went through Google's OAuth verification and the annual CASA security assessment, which is the part most people skip.</li>
+  <li><a href="https://visitor-signal-engine.lokesh-4ec.workers.dev/tag.js">Visitor Signal Engine</a>: one script tag that shows which companies visit a site, running on Cloudflare's free tier.</li>
+  <li><a href="https://lcbasu.github.io/claude-chrome/">claude-chrome</a>: runs several Claude Desktop accounts in Chrome on one Mac.</li>
+  <li>Promptset: a menu bar prompt library that builds itself from what I reuse. Local, no network. Not public yet.</li>
+  <li><a href="https://apps.shopify.com/proofsource-get-found-in-ai-1">Get Found in AI</a>: a Shopify app, live.</li>
+  <li><a href="https://github.com/lcbasu/homebrew-tap">homebrew-tap</a>: Homebrew formulae for the rest.</li>
+</ul>
+
+<h2>Where it came from</h2>
+
+<p>I wrote my first programs in BASIC in a school computer lab, around 2000. Then Java, then C++, then whatever the next thing needed. I studied computer science at IIT Roorkee from 2010 to 2014, set up the department's Hadoop cluster and made a health search app for doctors and clinics.</p>
+
+<p>Since then I have been a founding engineer four times and co-founded two companies, which was not a plan. It is what happens when you keep choosing the version of the problem where there is nothing to inherit and an automated decision has a person on the other end of it. The first was the Android scene-graph rendering framework for GearVR at Samsung, where a dropped frame is felt before it is measured. The second was Trezi at SmartVizX, India's first multi-user VR design tool. Zervie, a healthcare search startup I co-founded between them, is the one that did not last.</p>
+
+<p>The third was Rippling, on insurance data: crawling, aggregation and automated validation that caught about 90% of the mismatches before anyone downstream saw them. That is the whole idea in its smallest form. Not a person checking the data, but a check that tells you the data is wrong.</p>
+
+<p>The fourth was the ads data system at Disney+ Hotstar, for 300M active users, and then display ads at Udaan. In both, the automated decision was where money went, and the only thing between a wrong decision and a real invoice was the data underneath it.</p>
+
+<p>From 2022 I led teams. At Hike it was payments, wallet and product risk, a team of nine, with about a million dollars a day moving through systems I was still coding on; we took payments from 60 to 2,500 transactions a second and automated gateway routing. At Amazon I led 16 engineers on the platform behind Amazon Now, the ten-minute delivery service, and we scaled search to 40K TPS behind 3x traffic growth within four months of my joining. Fraud and a ten-minute promise are the same question: the system decides, and someone pays when it decides wrong.</p>
+
+<p>The awards point the same way: one of two technical managers at Hike with the best manager rating and eNPS score in 2023 and 2024, promoted twice in a year at Udaan, and second at the Microsoft Hackathon with a Windows Phone app built in 24 hours.</p>
+
+<p>In 2026 I left to build on my own, which is the rest of this page.</p>
 
 <h2>Family</h2>
 
@@ -136,9 +150,6 @@ footer { color: var(--soft); font-size: .85em; }
 <h2>Say hello</h2>
 
 <p>Email is best: lokesh.basu@gmail.com. I'm always happy to hear from people building with AI, or anyone who wants to talk about getting these models to behave.</p>
-
-<hr>
-<footer>Last updated November 2026.</footer>
 
 </body>
 </html>
